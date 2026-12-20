@@ -1,0 +1,32 @@
+name: bounty_coverage_verdict_gate
+title: Bounty Coverage Verdict Gate
+description: Hunt one bounty program at a time against a coverage ledger, park it and work the next queued program when it only waits on an external approval, and never call it clean or zero while reachable in scope sides remain untested.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:b5842970-c32d-45fa-9425-d0ef7638db25
+  - message:22d1f0a2-12e1-43bf-b354-f92012615881
+  - message:79635ac2-a38d-41a7-bc5d-cbb00ebddbb6
+  - message:eba12106-54aa-4f77-9364-d370ee1b7af5
+  - message:74a1785e-c058-4689-bb29-b664ab0ad1c4
+  - message:10dbf92b-3ce3-4a6e-bafb-00010988a486
+  - message:2a7bebca-92dd-4e4e-a66e-392860383c79
+  - message:2ac6833f-c8b2-47de-a1ef-cfe62af22761
+  - message:5a0d0146-8fd2-4feb-8627-1fdae05aba3c
+  - message:2a5372d6-1d4a-40d5-8af4-ac2f59a7adb4
+  - message:c63bf076-7b30-4d03-840c-b23baaeb6c15
+  - message:8f26a174-312f-42d7-a9fa-c69795acab64
+  - message:71022cae-aac2-4f64-a0d2-3c8507c9c65d
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, no bounty program is called clean or zero while reachable in scope sides remain untested, every interim report names its tested scope and the untested or blocked sides, shared programs are queued in arrival order with one active, a program waiting only on an external approval is parked while the next queued program is worked, and no hunt drifts back to an older queued program mid hunt unless the user redirects.
+    window_days: 14
+  needs_review: false
+  rationale: On 17 Dec 2026 the user repeatedly caught premature clean verdicts across several programs in one day, saying to keep searching for the bug from every side, that not everything had been done before saying there was none, asking which side had not been dug yet, whether the earlier pass really covered every side, and whether all sides were done, and later asking how a program could be called clean when other sides remained. The same evening the user restated that one unfinished project must not be left for another and that programs must not all run at once, after several hunts were running in parallel. A saved coverage mindset skill exists but is not in the prompt and does not gate the verdict wording or the sequencing, and the managed bounty skills cover the submission fee gate and the report draft gate, so this skill adds the coverage ledger, the interim scope wording, and the one project rule. On 18 Dec 2026, the day after this gate was written, the user still had to ask which
+    sides remained, whether a program was really clean, and whether every side of the previous program was done. Work also idled on a program waiting for external approval until the user asked whether it had to be waited on, and a hunt drifted back to an older queued program until the user asked why and told it not to move yet. The update queues shared links in arrival order, parks a program that only waits on approval or a reply and works the next one, bars drift back to parked work, and puts the submission and reward gate result at the top of the ledger.
+  review_after: '2027-01-02T03:24:00.000000+00:00'
+  reviewed_at: '2026-12-19T03:24:00.000000+00:00'
+  run_id: skill_improvement_2026-12-19

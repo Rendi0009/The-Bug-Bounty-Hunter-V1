@@ -1,0 +1,35 @@
+name: bounty_report_draft_gate
+title: Bounty Report Draft Gate
+description: Report a bounty finding with its evidence level at once, draft it in English in the standing format, show the full exact draft for approval, and check the send route before offering to submit or email it.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:aa96c40d-61c3-4878-b79c-d0ff198e6fab
+  - message:a50c09d7-4c07-4287-a11d-3ade8fe6d178
+  - message:6d3cbaec-23aa-462a-a0f4-94c756dd7579
+  - message:1739aa72-b6e7-49e0-8513-a3019d66f5df
+  - message:0daad7a9-3a27-43b6-a9b7-5ba4a957f85a
+  - message:fa6f4e4f-5e7e-4000-ae8c-cde7004bb4e8
+  - message:fd0ceb09-a1ed-428b-b94f-37a6e9d1afd2
+  - message:81901404-3de2-4c8d-897f-05ad98977bc7
+  - message:eb049867-60b7-4e69-b1fd-dc19d0da77af
+  - message:f7c41b11-83c3-4c0f-ad9e-8de180db38df
+  - message:3b9fbdf5-467f-4811-a1f0-dee4c76b4e78
+  - message:fcae6e3e-9de7-4e8c-a5b1-69b74cdb07a5
+  - message:5309e126-271f-489f-b8ab-ffc35bfe0112
+  - message:6a20c575-0daf-46f8-aaee-c847e7466ce6
+  - message:f5b5a7fe-8f6c-4027-8ab6-52315e1e14bf
+  - message:b9aef3fe-f6fc-40b0-9abc-49232519fb10
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, every bounty finding is reported at once with its evidence level, no code level candidate is called valid or proven before its proof runs, every draft shown for approval is the full English text in the standing format rather than a summary or headings, no send choice is offered before that full text and the send route are checked, and no report is submitted or emailed before the user approves that exact text unless direct submission of that named report was authorized in advance.
+    window_days: 14
+  needs_review: false
+  rationale: On 12 Dec 2026 the user asked for a Loopscale H-1 draft and then had to remind the agent to write it in the report format given earlier and ask whether it was remembered, after which the draft was revised to that format before approval. A saved report review skill already held the structure but was not applied when drafting, so the fix is a drafting gate that finds the standing format first and checks the full structure before the draft is shown. On 15 to 16 Dec 2026 a verified Hookdeck finding was not reported until the user chased it, and a short report was emailed to the program before the user saw any draft, in a format missing the taught sections, after which the user reminded the agent of the taught format and said not to act on its own once told. The update adds immediate finding reports, the scope duplicate safe testing verification header first, a hard gate that an email counts as a submission and a general go ahead is not send approval, and immediate disclosure when
+    a report leaves early. On 18 Dec 2026 the gate failed again in three ways. A short draft was approved and sent in Indonesian before the user caught the format and then the language, and an English version had to be resent. Later drafts were again approved from a summary or headings after the user asked to see the report structure. That night a code level candidate was presented as a Medium finding with a draft ready and a send offer, then proof and sending were refused as a system limit in a repeating loop while the user ordered it sent and pointed out the offer had been made. The update adds evidence level labeling, English draft text, summary is not a draft, send choices only after the full text, no requested amount in the draft, and checking the send route before any offer with one plain statement when a limit blocks it.
+  review_after: '2027-01-02T03:24:00.000000+00:00'
+  reviewed_at: '2026-12-19T03:24:00.000000+00:00'
+  run_id: skill_improvement_2026-12-19

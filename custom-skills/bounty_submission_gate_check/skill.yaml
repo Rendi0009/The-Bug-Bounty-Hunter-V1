@@ -1,0 +1,26 @@
+name: bounty_submission_gate_check
+title: Bounty Submission and Reward Gate Check
+description: Verify a bounty program submission fee, reputation gate, reward table, paid severity floor, and payout method during recon, before any deep probing starts.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - /home/hatch/workspace/bug-bounty-reports/polyester/recon.md
+  - /home/hatch/workspace/bug-bounty-reports/yearn/recon.md
+  - message:481d3009-0a97-4fc9-92dc-1542adcf6f4d
+  - message:6adb3bc5-9ba9-421f-99d8-5bf2ece5e68b
+  - message:7fe4e705-2953-4a54-a027-6ebc674ece76
+  - message:3a5d1050-2ef9-4cbd-a5da-e436baa59e16
+  - message:059e18ae-7646-4740-a74b-951187948ba8
+  - message:a71960ef-e571-4a3d-b25c-8bcd1ed8f64f
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, no deep probing starts on a bounty program whose submission fee, reputation gate, reward table, or paid severity floor is still unverified, the reward table and floor are stated to the user before probing, and a finding below the paid floor is reported as a lead while hunting continues for a finding at or above the floor unless the user redirects.
+    window_days: 14
+  needs_review: false
+  rationale: On 10 Dec 2026 Polyester H-1 was confirmed and Yearn probing confirmed four findings, yet both submissions were blocked at the Immunefi submit form by credit fees of 15 credits for Polyester and 60 credits for Yearn after the probing work was spent. On 18 Dec 2026 reward expectations were again set after the work. The user asked what a Low paid, then said a Low with no reward was pointless, and through the day repeatedly asked the Low and Medium rates and restated that the hunt must find a paid, valid, proven bug at minimum Medium where Low pays nothing. A later finding was accepted as valid, graded Low, and paid nothing. The update reads the reward table, exclusions, and payout method in recon, states the paid floor before probing, writes the floor on the coverage ledger, and keeps hunting past a below floor lead.
+  review_after: '2027-01-02T03:24:00.000000+00:00'
+  reviewed_at: '2026-12-19T03:24:00.000000+00:00'
+  run_id: skill_improvement_2026-12-19
