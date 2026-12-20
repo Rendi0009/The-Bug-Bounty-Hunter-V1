@@ -1,0 +1,23 @@
+name: verification_code_session_binding
+title: Verification Code Session Binding
+description: Deliver a user supplied verification code only to the browser session that requested it, and request a fresh code when a new login creates a new code session.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-e8f1d266-fedd-f378-b77b-dfc562a9df68
+  - message:assistant-msg-14b5191a-582a-a10b-71e0-4b2f05bdc599
+  - message:assistant-msg-226afa29-9d02-46ce-a94a-f4fcce242c1b
+  - message:assistant-msg-313851ab-aac4-9a6d-ec43-2a915fb35f4b
+  - message:assistant-msg-2364e13b-ffaa-d4da-bcd8-c3c089520a56
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, no code supplied for one verification attempt is entered into a different login session, and a rejected code is followed by a request for a fresh code from the current attempt rather than a retry of the old code.
+    window_days: 14
+  needs_review: false
+  rationale: 'In this window the Sible check repeatedly stalled at a 6 digit email verification page, first at the 20:27 WIB check (message:assistant-msg-e8f1d266-fedd-f378-b77b-dfc562a9df68) and again in the live check that left the verification tab open and asked for a fresh code from that attempt (message:assistant-msg-14b5191a-582a-a10b-71e0-4b2f05bdc599). When the user then sent a code, the assistant forwarded it through a new live check because the scheduled window could not receive it directly (message:assistant-msg-226afa29-9d02-46ce-a94a-f4fcce242c1b), the site rejected it, and the assistant explained that the new login had created a new OTP session so the earlier code no longer matched (message:assistant-msg-313851ab-aac4-9a6d-ec43-2a915fb35f4b). Only a fresh code from the new attempt was accepted and the session resumed (message:assistant-msg-2364e13b-ffaa-d4da-bcd8-c3c089520a56). This mechanism is distinct from the two managed skills still inside their measurement windows: scheduled_browser_session_checks covers scoped saved-login approval and countdown scheduling, and daily_browser_quota_completion covers completing a numeric quota to zero, and neither states that a code is bound to one verification session or forbids delivering it through a new login. Skill search found no existing skill covering OTP session binding. The deterministic repeated handoff suppression candidates are policy scope and are out of scope for this loop, since system prompts are never changed here.'
+  review_after: 2026-11-15T13:24:29.103961+00:00
+  reviewed_at: 2026-11-01T13:24:29.103961+00:00
+  run_id: sirun_874a566c48ce4168b033418c3a35e6fd

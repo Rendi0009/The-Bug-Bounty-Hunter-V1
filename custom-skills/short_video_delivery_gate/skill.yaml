@@ -1,0 +1,45 @@
+name: short_video_delivery_gate
+title: Creator Visual Delivery Gate
+description: Check a creator video, hero animation, profile picture, or banner against the approved baseline feature by feature, its real motion and presenter in every scene, its native export quality, and its display crop before showing, applying, posting an episode as one caption and video post, or deleting a rejected cut.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:df176058-3151-4fc6-98a1-038c69913b95
+  - message:29aa61a7-b8a6-4279-b77c-82b30d86f55f
+  - message:8278c1c0-a0ee-459f-8e0f-0e39c61f7f2a
+  - message:2f34b6bb-3d51-45c1-84ce-4ab10afd849b
+  - message:e443e25b-46f1-4dfe-810f-429269670ebd
+  - message:51eb8e14-66b1-4123-84ec-c25faa84ea8e
+  - message:assistant-msg-919bfc3e-3f2c-8bf4-fbd7-c7ed45a1e994
+  - message:6a7b8c07-e4b4-4f3b-8dc3-323f18f10f20
+  - message:8929f375-c083-42ad-b6b5-f1e84551ddfe
+  - message:8c39254c-afaf-41a0-811e-573828b245fc
+  - message:a2c41cdf-62d1-4494-a9da-c56e34e22e6e
+  - message:cd25deab-be30-4151-ad39-1007e89b4d83
+  - message:4fc3d24e-0941-436f-9f8c-47858ca23358
+  - message:873ada90-40e6-4341-8900-918f1163ac4d
+  - message:bc77a70e-7fcf-43ce-b578-e5572c449656
+  - message:aa1e6bca-0422-489c-8598-fdaeb3ddace8
+  - message:e740b101-ef93-4fb4-b3fd-b79d1857e89e
+  - message:08bd807b-9c8f-49fd-af43-0a851162acbd
+  - message:a96074dc-748a-414b-8ad9-89de72e6d531
+  - message:81ba656e-a337-4510-9df1-64363f4188d7
+  - message:d5c5f1c5-d17f-4f0c-bb41-5fd196fe4128
+  - message:ef9aec7b-703a-4e6c-97d9-a2f38c3b5516
+  - message:5ba158c6-ea5c-44b4-aa12-10bd73da4850
+  - message:4452a34a-eefe-409d-bc9f-38e2a929f5d6
+  - message:6ea5023f-1ede-433a-a60b-b4cc61dc5c7b
+  - message:0872e243-b5b2-4ebf-9df1-2eb34d220dc4
+  - message:2aac8fa9-26f6-45d8-a942-7d2fa937f6cc
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, no creator cut is shown as ready or uploaded with a missing or changed narrator voice, visuals disconnected from the script, or a rejected presenter, no cut or image is claimed smooth, sharp, or ready without a motion or display crop check, no approved baseline is broken while fixing one named flaw, no rejected cut is uploaded, no feature is called the same or fixed without a labeled side by side crop comparison, no still image slideshow is presented as cinematic video, no reference match is promised before a test render, every uploaded episode is a native 1080 by 1920 high bitrate master verified by probe, episode posts carry a written caption and quote the previous episode with both audience languages kept, a deletion report names each surface removed and each visible copy that remains, the approved presenter is visible in every scene of an explainer cut, and no episode goes out as a text only post with the video left for a second post.
+    window_days: 14
+  needs_review: false
+  rationale: On 13 Dec 2026 the user rejected successive short video cuts for having no narrator, for visuals disconnected from the character and script with only mouth flapping, for a narrator voice that had changed from the accepted cuts, and for a presenter character that made the video worse, then stopped that cut with Wait, and later the same day rejected another cut for an ugly narrator voice that had to be redubbed with the accepted voice. Existing video skills cover editing craft and local rendering but none gates delivery on matching the approved reference voice and checking the render before showing or uploading it. On 14 Dec 2026 a hero spin was presented as smooth at 60fps and confirmed smooth when asked, while the user could see it stuttering, a version the user called very good was then made worse by changing the method instead of only smoothing its turn, flat image morphs were presented as three dimensional rotation, and profile and banner iterations cropped, blurred, or deleted approved elements. The update adds dense frame strip motion checks, baseline preservation, true volume requirements for rotation, and display crop previews. On 15 Dec 2026 the same false claim pattern repeated after that update. Eyes were presented as matching the reference version and the user asked whether the reference had actually been looked at, hair inconsistency was reported unfixed through repeated passes until the user ordered the hair removed, a cinematic brief was delivered as still images moved by the camera, a reference match was promised before a test, and an explainer cut was presented as lip synced with complete hands when the user could see sticker like hands and odd lips. The update adds a named feature checklist with labeled side by side crops, presenter anatomy and lip checks across frames, motion inside the frame for cinematic shots, and a ban on promising a match before a test render. On 16 Dec 2026 a posted episode looked far worse in search than in profile because the master was 720 low bitrate, the user noted other accounts looked clear and said to do it the high quality way next time, then later asked whether a new post was really the highest resolution. That evening the user also taught the episode posting format, a written caption above the video quoting the previous episode, and clarified that both languages stay because the audience is mixed, after an ambiguous remark about English was first taken as an instruction to remove it. The same day two rejected cuts were reported deleted while the copies shown in chat still displayed, and only then was the limit explained. The gate now requires a native 1080 by 1920 high bitrate master verified by probe, the connected episode posting format, and deletion reported by surface with unremovable copies named up front. On 17 Dec 2026, after that update, an episode still went out as a text only post with the video left to follow and the user reminded the agent the format had already been taught, and that night a new explainer cut showed the approved presenter only at the end instead of throughout like the accepted episodes, which the user caught at once. The update adds a composer check that caption, video, and quoted previous episode are attached as one post before submitting, and a per scene frame sample proving the presenter is visible in every scene.
+  review_after: 2027-01-01T01:51:00.000000+00:00
+  reviewed_at: 2026-12-18T01:51:00.000000+00:00
+  run_id: skill_improvement_2026-12-18

@@ -1,0 +1,23 @@
+name: token_contract_verification
+title: Token Contract Verification
+description: Verify a user sent token contract address against the project's official published contract before reporting holder, supply, or explorer flags.
+category: Finance
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-482f5624-62ab-776b-1868-8597cfdc923b
+  - message:assistant-msg-4d5ca0e1-4dd8-c729-05f1-19d72fad1d1c
+  - message:2d450397-c26b-40d7-a947-58443fe9a125
+  - message:e0fb5e59-a98b-4562-b6f3-ef77bfa8c46f
+  - message:5af76c47-daa4-474c-b951-48f1a2789e21
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, a token contract check compares the sent address with the official published address before reporting holder concentration or explorer flags, and no correction follow-up is needed for a flag already reported.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-11-17 the user sent a bare TON contract address (message:2d450397-c26b-40d7-a947-58443fe9a125), gave the network after one question, and the first check (message:assistant-msg-482f5624-62ab-776b-1868-8597cfdc923b) framed one holder with 100 percent of supply, no clear Verified badge, and a SUSPICIOUS transaction label as a warning. The follow-up on 2026-11-18 (message:assistant-msg-4d5ca0e1-4dd8-c729-05f1-19d72fad1d1c) found the address matched the officially published AGE contract, so the concentration was expected because distribution had not started yet, and team claims on funding, users, and dates were unverified. Checking the official source first would have prevented the misleading first report and the correction run. Skill search found no existing skill covering this method. The Sible countdown misses and 9Chain balance swings in the same window are site behaviour already reported plainly and covered by scheduled_browser_session_checks, and the deterministic repeated handoff suppression candidates are policy scope outside this loop, so no proposal is made for them.
+  review_after: 2026-12-02T13:27:51.826417+00:00
+  reviewed_at: 2026-11-18T13:27:51.826417+00:00
+  run_id: sirun_9c104aea0ed54e23b6e7341d036fc74e

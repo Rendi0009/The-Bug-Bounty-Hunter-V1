@@ -1,0 +1,24 @@
+name: vault_backed_account_signup
+title: Vault-Backed Account Signup
+description: Set up one or two browser accounts with a saved vault login by verifying the exact username before submitting and sequencing a second account so replacing the saved login never happens unnoticed.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-01a2630d-8510-7c3b-8e5f-7b2ab1047fb2
+  - message:assistant-msg-e71694d6-cf9c-5201-9452-384ce00b6d8a
+  - message:assistant-msg-56ba1f6f-8748-59ad-a0b2-5533b475559e
+  - message:assistant-msg-0ff9f3c9-4df8-5a60-8982-4a6fea6c3f7f
+  - message:assistant-msg-5f8510b9-2d97-50ab-9fee-49876af7a804
+  - message:assistant-msg-1ddfd131-3e38-e48a-694c-8bc855218ef1
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, every vault-backed signup or login verifies the exact username before submitting, no form is submitted with a corrupted username, and any second account on the same site is sequenced after the first account is finished with an explicit overwrite warning and a save request naming the second account exact username.
+    window_days: 14
+  needs_review: false
+  rationale: The same saved-login mechanism blocked work repeatedly in this window. A corrupted vault username with an appended suffix stalled the GetOn login (message:assistant-msg-01a2630d-8510-7c3b-8e5f-7b2ab1047fb2), the Benchmark Email signup (message:assistant-msg-e71694d6-cf9c-5201-9452-384ce00b6d8a) where manual correction proved impossible because autofill overwrote the field (message:assistant-msg-56ba1f6f-8748-59ad-a0b2-5533b475559e), and the LinkGenetic setup (message:assistant-msg-0ff9f3c9-4df8-5a60-8982-4a6fea6c3f7f), with the same garbling already recorded for Fastmail and Immunefi in memory. Two-identity work on Benchmark and LinkGenetic also hit the one-saved-login-per-site limit, and one vault card named the first account email when the second account was intended (message:assistant-msg-5f8510b9-2d97-50ab-9fee-49876af7a804). A phone login also failed to carry into the shown browser session and needed explicit correction (message:assistant-msg-1ddfd131-3e38-e48a-694c-8bc855218ef1). Skill search found no skill covering vault username verification or two-account sequencing. The managed scheduled_browser_session_checks covers scoped approvals and countdowns, human_verification_takeover covers verification checkboxes, verification_code_session_binding covers code sessions, and the unmanaged two_identity_bola_confirmation covers comparing responses under two identities rather than creating the accounts. This skill adds the missing pre-submit exact-username check, the stop-and-re-save route when autofill defeats manual correction, and the finish-first-account then replace-login sequence with an explicit overwrite warning. The rest of the window does not justify another change. Learned skills number 9, below the consolidation threshold, bounty_submission_gate_check and realtime_browser_game_routing are still inside their measurement windows, the two failed crons were known TRAC and Giwa blockers, and the 120 terminal tool failures are diffuse browser and exec failures with no single new mechanism.
+  review_after: 2026-12-25T13:31:31.673186+00:00
+  reviewed_at: 2026-12-11T13:31:31.673186+00:00
+  run_id: sirun_101cb13ce9fd4e3fa0bc8731954c39ab

@@ -1,0 +1,31 @@
+name: volatile_trading_price_quotes
+title: Volatile Live Facts and Trading Prices
+description: Check a current leaderboard rank, points total, project or team liveness, last update date, or fast-moving trading price live before answering, label any older figure with its date, and count a trading profit toward a savings goal only after it is realised and unspent.
+category: Finance
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-cf9d315b-49ea-4bac-9975-7efbbdbfba76
+  - message:assistant-msg-755312d4-8b81-4fda-9660-6ba3a1f26b87
+  - message:assistant-msg-9de241b9-ffe8-404b-8b2a-6c4441196ab7
+  - message:33a6c7fd-5ef3-4ae0-bb56-1db023b12bf9
+  - message:5cbd2bbe-7d5d-4e41-9eef-cea8f71b87e6
+  - message:c68cf892-ba10-4eee-a21b-3caef4313168
+  - message:81f4cca3-1561-4d15-b2b9-598a0fe0eb87
+  - message:assistant-msg-01a27f25-b6b0-7044-8495-1861b840cfc1
+  - message:assistant-msg-88b9522f-b706-9265-b905-2432a2b6c1b6
+  - message:050b3847-a248-4c0e-9da3-1a816e72e5cd
+  - message:assistant-msg-01a28021-5342-7526-a1de-74d98545f7fd
+  - message:8274743b-e421-4c39-a691-7805bf02cc89
+  - message:6ab9c736-a17e-4b24-a65f-643059a9d204
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, no current rank, points total, project liveness claim, or last update date is answered from memory without a live check or an as of date label, team presence is never proved by a running testnet alone, no trading profit is presented as covering a goal shortfall unless the user confirmed it is realised and unspent, and a rough opinion question gets an estimate without an unasked check.
+    window_days: 14
+  needs_review: false
+  rationale: ELSA $52 was said to cover the hotel at stale Rp600,000, then the Rp800,000 shortfall, though the user had not confirmed it closed or unspent. Only after the user said it was spent on the ticket did the assistant correct itself. The managed trading skill covers stale prices but not realised, unspent, counted-once profit. On 16 Dec 2026 the same stale snapshot mechanism hit live status questions in casual chat. Asked whether a project team was alive, the assistant answered with testnet activity, then claimed docs were updated two days earlier, and later corrected the date to 27 Aug with no publicly visible team. Asked for a leaderboard rank, it gave an old rank and points total as the last figure without checking, the user corrected it and asked for an update, and the hub could not be found on the first recheck. The skill is broadened from prices to volatile live facts, set include_in_prompt true because the failures happened in ordinary chat where a search only skill was not triggered, and adds the boundary that a rough opinion question gets an estimate instead of an unasked check, which the user also had to state that evening.
+  review_after: 2026-12-31T01:38:00.000000+00:00
+  reviewed_at: 2026-12-17T01:38:00.000000+00:00
+  run_id: skill_improvement_2026-12-17
