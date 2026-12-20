@@ -1,0 +1,21 @@
+name: free_tool_export_gate
+title: Free Tool Export Gate
+description: Verify that a free tool can actually export or download the exact deliverable needed before login, upload, credits, or a long generation are spent on it.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-69d625c2-3183-1370-ac85-a8834e329d1d
+  - message:assistant-msg-bf1fa774-930e-5a5f-ab72-80634b71f169
+  - message:ff8d637b-8bf2-4409-b680-8a44dca88a03
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, no free tool is promised or started for a deliverable whose free download or export entitlement is unverified, and no credits, upload, or user login are spent before that check.
+    window_days: 14
+  needs_review: false
+  rationale: On 14 Dec 2026 an image to 3D tool was presented to the user as free for making the needed model, the user logged in, and only then did the tool page show that model downloads require a paid Pro plan, so the work stopped before upload and generation and a new free route had to be found. A same evening survey of similar tools found the same pattern repeated, with free generation or preview paired with paid, untextured, or retired model export. The existing bounty submission gate covers paid submission forms for bounty programs, not free creative or productivity tools, so this skill gates the export step itself.
+  review_after: 2026-12-29T01:33:00.000000+00:00
+  reviewed_at: 2026-12-15T01:33:00.000000+00:00
+  run_id: skill_improvement_2026-12-15

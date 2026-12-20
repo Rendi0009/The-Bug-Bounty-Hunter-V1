@@ -1,0 +1,21 @@
+name: daily_browser_quota_completion
+title: Daily Browser Quota Completion
+description: Complete a daily browser quota in the same run and verify the remaining count is zero before reporting it done.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 026c4efa-bf29-4fb1-953f-ff90dba2bff4
+  - message:assistant-msg-17ab90a5-398a-2367-7e0f-14f2e3e9e954
+  - message:assistant-msg-37c79d4f-ddd9-0586-ddf6-4d59d1b1c554
+  measurement:
+    proxy_metric_id: cron_job_success_rate
+    success_criterion: Within 14 days, daily browser quota runs report a verified remaining count of zero, or report the run as incomplete with the remaining count, and no daily run presents a partial count as complete.
+    window_days: 14
+  needs_review: false
+  rationale: The daily run 026c4efa-bf29-4fb1-953f-ff90dba2bff4 reported its quota as 1 completed with 999 of 1000 remaining inside an otherwise completed daily report (message:assistant-msg-17ab90a5-398a-2367-7e0f-14f2e3e9e954), the user corrected the agent for waiting to be told, and only a later same-day run verified 1000 of 1000 with zero remaining (message:assistant-msg-37c79d4f-ddd9-0586-ddf6-4d59d1b1c554). The session was live and login succeeded, so this is distinct from the scoped saved-login approval failures already covered by scheduled_browser_session_checks, which remains inside its measurement window until 2026-11-13 and is not re-proposed here. Skill search found no existing skill covering completing a numeric daily quota to zero and verifying the remainder before reporting. The deterministic repeated-handoff-suppression candidates are policy scope and are not adopted, since system prompts are out of scope for this loop.
+  review_after: 2026-11-14T13:26:02.301014+00:00
+  reviewed_at: 2026-10-31T13:26:02.301014+00:00
+  run_id: sirun_ab43f42cdd594d97b8e4728625ed3f10

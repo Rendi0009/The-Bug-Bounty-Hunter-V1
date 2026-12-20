@@ -1,0 +1,22 @@
+name: device_capability_check
+title: Device Capability Check
+description: Check the user's actual device supports a hardware-dependent option before recommending or pricing it.
+category: Shopping
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-e86f67b5-e3bb-4dd7-af7b-a8d93a0c2fbd
+  - message:assistant-msg-b2514466-396e-4f2e-b8aa-6b5fc26e616a
+  - message:assistant-msg-4b4ce619-9d76-1288-92f0-3267a9ffd3dc
+  - message:assistant-msg-459220f4-265f-0a18-f417-44e36f2abdbe
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, no hardware-dependent option is presented as buyable before the user's device capability is checked, and any incompatible option is flagged with the working alternative before purchase.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-11-18 the assistant asked which phone the user had and then still gave Singapore eSIM options and named a cheapest eSIM at $2.20 without a device answer. On 2026-11-19 the assistant checked the next morning and found the Redmi Note 12 has no eSIM support and warned the user before any purchase, then offered a physical tourist SIM instead. Checking the device first would have prevented the unusable recommendation. Skill search found no existing skill covering a device capability check before a hardware-dependent recommendation.
+  review_after: 2026-12-03T13:29:28.757289+00:00
+  reviewed_at: 2026-11-19T13:29:28.757289+00:00
+  run_id: sirun_bbf517ccb92e4e4e8b22ce2d279b5f61

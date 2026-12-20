@@ -1,0 +1,34 @@
+name: human_verification_takeover
+title: Human Verification and Login Handoff
+description: Hand a human verification or login to the user once through a browser, card, or QR code that actually reaches them, relay an expiring phone tap number at once, and park the login instead of repeating a handoff the user cannot see.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-08694530-a0c2-1f65-f5b0-a6e1ba658de2
+  - message:assistant-msg-5f8f5b88-9e0a-4087-8915-3b1249c20975
+  - message:assistant-msg-22ec3072-00ed-4440-9b32-69b00484848a
+  - message:a2308876-7886-4a4a-bc0e-3ac031ee7aec
+  - message:9b65cc6b-6b0f-4d3d-81e1-d530c926dbb5
+  - message:a077ae1e-c380-493d-9a9b-8b423c8f48be
+  - message:9e0ade38-dd9a-4823-b3c1-034fc8297e34
+  - message:c355c0d4-936d-482f-97ed-887093d74568
+  - message:62e4f694-2ced-4a73-8d10-a0c4aae1da6f
+  - message:c7e95e06-4a0a-4a39-b892-f6cf453c5979
+  - message:e2166213-aa0a-4877-90ee-ac342433edc1
+  - message:9b9f9dd0-9f65-445e-82ba-4d855974ffeb
+  - message:2cd93ccc-4452-469f-8dfa-3a52081bb355
+  - message:6162b91e-ad7c-483a-ba1e-c3e0109aaa00
+  - message:6993ab43-680f-454e-a9c0-29ef2a85dce6
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days, no human verification signup spends more than two failed attempts in the assistant browsers before a single user takeover request, any phone tap number is relayed in the first line or its absence stated at once, no browser card or QR code is claimed shown without a shown item to prove it, a handoff the user says they cannot see is admitted and reissued once or parked with what remains untested, and no login is asked for again without reporting what the previous attempt unlocked.
+    window_days: 14
+  needs_review: false
+  rationale: In November 2026 the same human verification block repeated across four projects. Null failed Turnstile 7 times across two browsers and the form was never submitted, AllScale failed 4 times across two browsers with no account created, the Push Chain faucet failed 3 times, and Acepyr failed 7 times across two browsers before the user clicked the checkbox themselves through a browser takeover and the signup moved on. A two attempt stop rule with a single user takeover request ends the wasted retry loop and hands the human check to the human. On 16 Dec 2026 a Google phone prompt number was not relayed before it expired and the user said to give the number immediately, so the skill also requires first line relay of an expiring phone tap number, an immediate statement when it is not visible on the assistant side, and include_in_prompt true so the gate is present during sign in work. On 18 Dec 2026 login handoffs repeatedly did not reach the user while the agent claimed they were
+    displayed. A QR code was claimed shown several times while the user asked where it was and then could not scan it on the same phone, a secure card was claimed displayed while the user said there was none, and a browser login was asked for again and again until the user asked where the browser was, said no browser had been given, counted the login asks, and asked whether any of them had produced a result before skipping that program. The same day a phone tap number arrived too late and a different email was used for sign in without being asked. The update only claims a shown handoff with proof, believes the user when it is missing, reissues once then switches route or parks, reports what each login unlocked, handles a same phone QR code, and bars switching account identity unasked.
+  review_after: '2027-01-02T03:24:00.000000+00:00'
+  reviewed_at: '2026-12-19T03:24:00.000000+00:00'
+  run_id: skill_improvement_2026-12-19
