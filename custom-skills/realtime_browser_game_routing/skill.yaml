@@ -1,0 +1,23 @@
+name: realtime_browser_game_routing
+title: Real-Time Browser Game Routing
+description: Route real-time keyboard and mouse browser games to the user early instead of spending long browser attempts that cannot hold keys or move fast enough.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 21 days, no real-time browser game task spends more than about 10 minutes in the assistant browser before routing to the user, and no task repeats the 40 minute burn pattern seen on 2026-12-01.
+    window_days: 21
+  evidence_handles:
+  - file:~/MEMORY.md
+  - file:~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  - evidence_window:2026-11-30T13:24:09Z to 2026-12-01T13:24:09Z
+  - transcript:Niwa playniwa.com failed after 44 minutes on 2026-12-01
+  - transcript:LoSW losw.fun failed after 43 minutes on 2026-12-01
+  needs_review: false
+  rationale: On 2026-12-01 two real-time browser game tasks burned about 87 minutes combined and both failed with the wallet not submitted. Niwa at playniwa.com failed after 44 minutes because W and Shift W could not be held and WebGL mouse clicks failed, so Master Mori was not reached. LoSW at losw.fun failed after 43 minutes because arrow taps moved only 3 to 5 pixels while monsters hit for 3 HP against 18 HP total, so the best result was 2 of 5 monsters and the agent died twice and stuck at the outpost door. The alignment synthesis records the same pattern as browser agent cannot do real-time keyboard or mouse games so route those to the user directly. Skill search for real-time browser game keyboard mouse found no covering skill. The closest learned skills do not cover this mechanism. device_capability_check checks phone hardware such as eSIM support, human_verification_takeover handles Cloudflare Turnstile checkboxes, and scheduled_browser_session_checks handles session expiry and approval cards. A quick probe and early route to the user ends the wasted long attempt and preserves the remaining steps for the user to finish on a real keyboard.
+  review_after: 2026-12-22T13:25:48.795829+00:00
+  reviewed_at: 2026-12-01T13:25:48.795829+00:00
+  run_id: sirun_9ecca78df8d24cc38478b20f4dd169cb
