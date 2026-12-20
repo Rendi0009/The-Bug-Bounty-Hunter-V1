@@ -1,0 +1,26 @@
+name: scheduled_browser_session_checks
+title: Browser Session, Route Switching, and Connection Checks
+description: Keep scheduled and manual browser tasks running by checking a live session first, switching browser or sign in route at once when a route is blocked, and handling an approval as a scoped, single blocker.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:4a8e2d6b-9e40-4455-929c-3b658cca05aa
+  - message:efc37f0b-5b42-4058-9f0b-5c27d16dbc12
+  - message:assistant-msg-000b50fc-51f7-2205-5afe-b7035d9d4c2b
+  - message:assistant-msg-a2239a78-0fa3-a12e-be63-ece839ccd318
+  - message:5d82deff-539c-42ea-ab38-b96e450a4468
+  - message:dc09e953-a226-47bb-903a-06c9cea046b0
+  - message:573ab0b8-dc8a-4056-a6a0-653c765951ab
+  - message:d0eae4f3-1ae2-4066-8a6f-9db9bf4362ba
+  measurement:
+    proxy_metric_id: cron_job_success_rate
+    success_criterion: Within 14 days, no approval-gated background connection spawns a second approval card or a daemon restart while its approval is missing, and no blocked browser or sign in route is reported as a failure before another runnable browser, profile, sign in method, or connector route has been tried in the same run or the remaining step genuinely needs the user.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-11-21 the user chose the WalletConnect bridge for Variational Omni and the first pairing failed when the QR expired. Every connection to relay.walletconnect.org then waited on a runtime approval, piling up about 25 approval cards, and the daemon later died after repeatedly failing to reach the relay. The existing skill teaches the scoped single-blocker mechanism for saved-login approvals but says nothing about a runtime approval gating a background daemon or pairing loop, and skill search found no skill covering that surface. Extending it addresses the retry pile-up without adding a near-duplicate skill. On 17 Dec 2026 a daily project stayed locked out for three days because its X authorisation route returned 403 and no other browser or route was tried until the user ordered the grind that night, then said to switch browser at once when one route fails, not to wait to be told, and that a failure after only one or two tries is not acceptable while a genuinely exhausted attempt is. The same instruction appeared earlier that day on another stuck login. The update adds immediate route switching with the routes tried named in any failure report, keeps the human verification second browser ban separate, and carries the working route into the recurring job instructions.
+  review_after: 2027-01-01T01:51:00.000000+00:00
+  reviewed_at: 2026-12-18T01:51:00.000000+00:00
+  run_id: skill_improvement_2026-12-18
